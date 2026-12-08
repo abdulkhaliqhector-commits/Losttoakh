@@ -1,0 +1,451 @@
+--[[
+    Chain wall and floor texture for Delta (Roblox)
+    Client-side only: changes what you see/hear, nobody else's game.
+
+    Rule modes:
+      "id"  with with_id -> swaps to rbxassetid://<with_id>
+      "id"  without it   -> removes the asset (blank)
+      "cdn"              -> downloads the file from cdn_url into Delta's
+                            workspace folder, then loads it with getcustomasset
+                            (images, sounds and .ttf fonts are all handled)
+
+    If two rules share the same ID, the first one in the list wins.
+]]
+
+print("[Chain tex] script started")
+
+local config = {
+    replacement_rules = {
+        { name = "chain wall and floor", replace_ids = { 7658055825 }, mode = "embedded", enabled = true, embedded = "tile" },
+    },
+}
+
+-- Images stored inside this script (written to the workspace on first run)
+local EMBEDDED = {
+    logo = [==[
+
+]==],
+    tile = [==[
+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
+]==],
+}
+
+-- Which properties hold asset IDs, per class
+local ASSET_PROPS = {
+    Decal             = { "Texture" },
+    Texture           = { "Texture" },
+    ImageLabel        = { "Image" },
+    ImageButton       = { "Image" },
+    MeshPart          = { "TextureID", "MeshId" },
+    SpecialMesh       = { "TextureId", "MeshId" },
+    Sound             = { "SoundId" },
+    Shirt             = { "ShirtTemplate" },
+    Pants             = { "PantsTemplate" },
+    ShirtGraphic      = { "Graphic" },
+    SurfaceAppearance = { "ColorMap", "NormalMap", "MetalnessMap", "RoughnessMap" },
+    Sky               = { "SkyboxBk", "SkyboxDn", "SkyboxFt", "SkyboxLf", "SkyboxRt", "SkyboxUp", "SunTextureId", "MoonTextureId" },
+    ParticleEmitter   = { "Texture" },
+    Beam              = { "Texture" },
+    Trail             = { "Texture" },
+    Sparkles          = { "SparkleTexture" },
+    ImageHandleAdornment = { "Image" },
+    CharacterMesh     = { "BaseTextureId", "OverlayTextureId", "MeshId" },
+}
+
+-- effects that are switched off completely when a rule removes their texture
+local EFFECT_CLASSES = { ParticleEmitter = true, Beam = true, Trail = true, Sparkles = true }
+
+local TEXT_CLASSES = { TextLabel = true, TextButton = true, TextBox = true }
+
+local HttpService = game:GetService("HttpService")
+local getAsset = getcustomasset or getsynasset
+local FOLDER = "ChainTex"
+
+-- GitHub ".../blob/..." links -> direct raw.githubusercontent.com links
+local function toRawUrl(url)
+    url = url:gsub("%?.*$", "") -- drop ?raw=true, ?utm_source=..., etc.
+    local user, repo, rest = url:match("^https://github%.com/([^/]+)/([^/]+)/blob/(.+)$")
+    if user then
+        return ("https://raw.githubusercontent.com/%s/%s/%s"):format(user, repo, rest)
+    end
+    -- ".../raw/refs/heads/main/file" style links
+    local user2, repo2, rest2 = url:match("^https://github%.com/([^/]+)/([^/]+)/raw/(.+)$")
+    if user2 then
+        return ("https://raw.githubusercontent.com/%s/%s/%s"):format(user2, repo2, rest2)
+    end
+    return url
+end
+
+local function hash(s)
+    local h = 5381
+    for i = 1, #s do
+        h = (h * 33 + s:byte(i)) % 4294967296
+    end
+    return ("%08x"):format(h)
+end
+
+-- Download helper: game:HttpGet first, then the executor's request function as a fallback
+local function httpGet(url)
+    local ok, data = pcall(function() return game:HttpGet(url) end)
+    if ok and type(data) == "string" and #data > 0 then
+        return data
+    end
+    local req = (syn and syn.request) or http_request or request
+    if req then
+        local ok2, res = pcall(req, { Url = url, Method = "GET" })
+        if ok2 and type(res) == "table" and type(res.Body) == "string" and #res.Body > 0
+            and (res.StatusCode == nil or res.StatusCode == 200) then
+            return res.Body
+        end
+    end
+    return nil, tostring(data)
+end
+
+-- Download a file into the workspace (cached) and return what to apply.
+-- Returns "asset", <rbxasset path>  or  "font", <font family path>
+local function loadCdn(ruleName, url)
+    if not (getAsset and writefile and isfile) then
+        warn(("[%s] executor is missing file/asset functions, skipping"):format(ruleName))
+        return nil
+    end
+
+    local clean = url:gsub("%?.*$", "")
+    local ext = (clean:match("%.(%w+)$") or "png"):lower()
+    local file = ("%s/%s.%s"):format(FOLDER, hash(clean), ext)
+
+    if not isfile(file) then
+        local data, herr = httpGet(toRawUrl(url))
+        if not data or data:sub(1, 3) == "404" then
+            warn(("[%s] download failed: %s"):format(ruleName, tostring(herr or data)))
+            return nil
+        end
+        local wrote, err = pcall(writefile, file, data)
+        if not wrote then
+            warn(("[%s] couldn't save file: %s"):format(ruleName, tostring(err)))
+            return nil
+        end
+    end
+
+    local ok, asset = pcall(getAsset, file)
+    if not ok then
+        warn(("[%s] couldn't load '%s': %s"):format(ruleName, file, tostring(asset)))
+        return nil
+    end
+
+    if ext == "ttf" or ext == "otf" then
+        -- Fonts need a small family .json that points at the font file
+        local familyFile = file .. ".json"
+        local family = {
+            name = "ChainTexFont",
+            faces = {
+                { name = "Regular", weight = 400, style = "normal", assetId = asset },
+            },
+        }
+        local wrote, err = pcall(writefile, familyFile, HttpService:JSONEncode(family))
+        if not wrote then
+            warn(("[%s] couldn't save font family: %s"):format(ruleName, tostring(err)))
+            return nil
+        end
+        local fok, famAsset = pcall(getAsset, familyFile)
+        if not fok then
+            warn(("[%s] couldn't load font family: %s"):format(ruleName, tostring(famAsset)))
+            return nil
+        end
+        return "font", famAsset
+    end
+
+    return "asset", asset
+end
+
+local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+local B64_LOOKUP = {}
+for i = 1, #B64 do
+    B64_LOOKUP[B64:byte(i)] = i - 1
+end
+
+local function b64decode(s)
+    s = s:gsub("[^%w%+/]", "")
+    local out, n = {}, 0
+    local full = #s - (#s % 4)
+    for i = 1, full, 4 do
+        local a, b, c, d = s:byte(i, i + 3)
+        local v = B64_LOOKUP[a] * 262144 + B64_LOOKUP[b] * 4096 + B64_LOOKUP[c] * 64 + B64_LOOKUP[d]
+        n += 1
+        out[n] = string.char(math.floor(v / 65536), math.floor(v / 256) % 256, v % 256)
+    end
+    local rem = #s - full
+    if rem == 2 then
+        local c1, c2 = s:byte(full + 1, full + 2)
+        n += 1
+        out[n] = string.char(B64_LOOKUP[c1] * 4 + math.floor(B64_LOOKUP[c2] / 16))
+    elseif rem == 3 then
+        local c1, c2, c3 = s:byte(full + 1, full + 3)
+        local v = B64_LOOKUP[c1] * 1024 + B64_LOOKUP[c2] * 16 + math.floor(B64_LOOKUP[c3] / 4)
+        n += 1
+        out[n] = string.char(math.floor(v / 256), v % 256)
+    end
+    return table.concat(out)
+end
+
+-- Write an embedded image into the workspace (cached) and return a loadable asset
+local function loadEmbedded(ruleName, key)
+    local data64 = EMBEDDED[key]
+    if not data64 then
+        warn(("[%s] embedded image '%s' not found, skipping"):format(ruleName, tostring(key)))
+        return nil
+    end
+    if not (getAsset and writefile and isfile) then
+        warn(("[%s] executor is missing file/asset functions, skipping"):format(ruleName))
+        return nil
+    end
+    if makefolder and isfolder and not isfolder(FOLDER) then
+        pcall(makefolder, FOLDER)
+    end
+
+    local file = ("%s/embedded_%s.png"):format(FOLDER, hash(data64))
+    if not isfile(file) then
+        local ok, bytes = pcall(b64decode, data64)
+        if not ok or #bytes == 0 then
+            warn(("[%s] couldn't decode embedded image: %s"):format(ruleName, tostring(bytes)))
+            return nil
+        end
+        local wrote, err = pcall(writefile, file, bytes)
+        if not wrote then
+            warn(("[%s] couldn't save file: %s"):format(ruleName, tostring(err)))
+            return nil
+        end
+    end
+
+    local ok, asset = pcall(getAsset, file)
+    if not ok then
+        warn(("[%s] couldn't load '%s': %s"):format(ruleName, file, tostring(asset)))
+        return nil
+    end
+    return "asset", asset
+end
+
+if makefolder and isfolder and not isfolder(FOLDER) then
+    pcall(makefolder, FOLDER)
+end
+
+local rules = config.replacement_rules
+
+-- Lookups: id -> replacement ("" means remove). The rule that comes first in the list wins.
+local lookup, fontLookup = {}, {}
+local ownerAsset, ownerFont = {}, {}
+local dirty = false
+
+local function register(index, rule, kind, replacement)
+    local target, owner = lookup, ownerAsset
+    if kind == "font" then target, owner = fontLookup, ownerFont end
+    for _, id in ipairs(rule.replace_ids) do
+        if owner[id] == nil or index < owner[id] then
+            owner[id] = index
+            target[id] = replacement
+        end
+    end
+    dirty = true
+end
+
+local function countKeys(t)
+    local n = 0
+    for _ in pairs(t) do n += 1 end
+    return n
+end
+
+local function extractId(value)
+    if type(value) ~= "string" or value == "" then return nil end
+    if value:find("^rbxasset://") then return nil end -- already one of our custom files
+    return tonumber(value:match("%d+"))
+end
+
+local replacedCount = 0
+
+local function processInstance(inst)
+    local props = ASSET_PROPS[inst.ClassName]
+    if props then
+        for _, prop in ipairs(props) do
+            local ok, current = pcall(function() return inst[prop] end)
+            if ok then
+                local id = extractId(current)
+                local replacement = id and lookup[id]
+                if replacement ~= nil then
+                    pcall(function() inst[prop] = replacement end)
+                    if replacement == "" and EFFECT_CLASSES[inst.ClassName] then
+                        pcall(function() inst.Enabled = false end)
+                    end
+                    replacedCount += 1
+                end
+            end
+        end
+    elseif TEXT_CLASSES[inst.ClassName] and next(fontLookup) then
+        local ok, face = pcall(function() return inst.FontFace end)
+        if ok and face then
+            local id = extractId(face.Family)
+            local family = id and fontLookup[id]
+            if family then
+                pcall(function()
+                    inst.FontFace = Font.new(family, face.Weight, face.Style)
+                end)
+            end
+        end
+    end
+end
+
+local function scanAll()
+    local count = 0
+    for _, inst in ipairs(game:GetDescendants()) do
+        processInstance(inst)
+        count += 1
+        if count % 1500 == 0 then task.wait() end -- avoid freezing on big maps
+    end
+end
+
+-- rules that need no download apply straight away
+for index, rule in ipairs(rules) do
+    if rule.enabled then
+        if rule.mode == "id" then
+            register(index, rule, "asset", rule.with_id and ("rbxassetid://" .. tostring(rule.with_id)) or "")
+        elseif rule.mode == "embedded" then
+            local ok, kind, value = pcall(loadEmbedded, rule.name, rule.embedded)
+            if ok and kind then
+                register(index, rule, kind, value)
+            end
+        end
+    end
+end
+print(("[Chain tex] ready: %d asset IDs loaded, downloads starting"):format(countKeys(lookup) + countKeys(fontLookup)))
+
+-- replace anything that loads in later
+game.DescendantAdded:Connect(function(inst)
+    task.defer(processInstance, inst)
+end)
+
+-- downloads run in parallel; each one is applied as soon as it finishes
+local pending, downloadsOk, downloadsTotal = 0, 0, 0
+for index, rule in ipairs(rules) do
+    if rule.enabled and rule.mode == "cdn" then
+        pending += 1
+        downloadsTotal += 1
+        task.spawn(function()
+            local ok, kind, value = pcall(loadCdn, rule.name, rule.cdn_url)
+            if ok and kind then
+                downloadsOk += 1
+                register(index, rule, kind, value)
+            elseif not ok then
+                warn(("[%s] error: %s"):format(rule.name, tostring(kind)))
+            end
+            pending -= 1
+        end)
+    end
+end
+
+print("[Chain tex] running")
+
+task.spawn(function()
+    local started = os.clock()
+    while true do
+        if dirty then
+            dirty = false
+            scanAll()
+        end
+        if pending <= 0 and not dirty then break end
+        if os.clock() - started > 240 then
+            warn("[Chain tex] some downloads are taking too long, skipping them")
+            break
+        end
+        task.wait(1.5)
+    end
+    print(("[Chain tex] done: %d of %d downloads ok, replaced %d assets"):format(downloadsOk, downloadsTotal, replacedCount))
+end)
